@@ -29,10 +29,7 @@ import org.eclipse.swt.SWT;
 import org.eclipse.swt.graphics.Image;
 import org.eclipse.swt.graphics.Point;
 import org.eclipse.swt.layout.GridData;
-import org.eclipse.swt.widgets.Composite;
-import org.eclipse.swt.widgets.Control;
-import org.eclipse.swt.widgets.Label;
-import org.eclipse.swt.widgets.Shell;
+import org.eclipse.swt.widgets.*;
 
 public class VaultDialog extends Dialog {
 	private final static String PADDING = "    ";
@@ -78,7 +75,8 @@ public class VaultDialog extends Dialog {
 	protected Control createDialogArea(Composite parent) {
 		final Control result = super.createDialogArea(parent);
 
-		parent.addHelpListener(e -> HelpUtils.ProcessHelpRequest(getHelpPageName()));
+		// Help listener doesn't work, at least on Linux
+		// parent.addHelpListener(e -> HelpUtils.ProcessHelpRequest(getHelpPageName()));
 
 		return result;
 	}
@@ -197,6 +195,37 @@ public class VaultDialog extends Dialog {
 		
 		final Image icon = Globals.getImageRegistry().get(Globals.IMAGE_REGISTRY_VAULT_ICON);
 		newShell.setImage(icon);
+
+		final Display display = Display.getCurrent();
+
+		// For some reason, help listener doesn't work, at least on Linux.
+		final Listener keyFilter = event -> {
+			// Only intercept if this specific dialog is the active window
+			if (newShell != null && !newShell.isDisposed() && newShell.getDisplay().getActiveShell() == newShell) {
+
+				if (event.keyCode == SWT.F1) {
+					HelpUtils.ProcessHelpRequest(getShell(), getHelpPageName());
+
+					event.doit = false; // Prevents the dialog from closing
+				}
+			}
+		};
+
+		newShell.getDisplay().addFilter(SWT.KeyDown, keyFilter);
+
+        // Crucial: Clean up the global filter when the dialog closes
+		newShell.addDisposeListener(e -> display.removeFilter(SWT.KeyDown, keyFilter));
+
+		final Listener helpFilter = event -> {
+			// Check if the event originated inside your dialog
+			if (event.widget instanceof Control && ((Control) event.widget).getShell() == newShell) {
+				HelpUtils.ProcessHelpRequest(getHelpPageName());
+			}
+		};
+		display.addFilter(SWT.Help, helpFilter);
+
+		// Remember to remove the filter when the dialog closes!
+		newShell.addDisposeListener(e -> display.removeFilter(SWT.Help, helpFilter));
 	}
 
 	@Override

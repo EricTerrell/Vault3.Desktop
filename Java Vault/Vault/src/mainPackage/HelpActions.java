@@ -74,7 +74,7 @@ public class HelpActions {
 		}
 		
 		public void run() {
-			HelpUtils.ProcessHelpRequest();
+			HelpUtils.ProcessHelpRequest(Globals.getMainApplicationWindow().getShell());
 		}
 	}
 	

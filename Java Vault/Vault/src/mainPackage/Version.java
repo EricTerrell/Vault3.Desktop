@@ -152,9 +152,11 @@ import java.text.MessageFormat;
  * 1.03				1.3				 Users can now directly configure the printer font. In the previous version, the
  * 									 Options / Settings / Fonts & Colors / Default Text Font and Colors font was used
  * 									 for item text as well as printing.
+ * 1.04				1.3				 On-Line help works now on Linux, although one cannot click F1 when a given menu
+ *                                   item is selected, and see the on-line help for that menu.
  */
 public class Version {
-	private static final float versionNumber = 1.03f;
+	private static final float versionNumber = 1.04f;
 	private static final int copyrightYear = 2026;
 
 	public static float getVersionNumber() {
