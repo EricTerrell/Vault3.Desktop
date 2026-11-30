@@ -178,13 +178,14 @@ public class VaultPrinter {
 				// Create the GC
 				gc = new GC(printer);
 
-				defaultFont = FontUtils.getDefaultFont(gc);
-				FontData[] defaultFontData = defaultFont.getFontData();
+				defaultFont = FontUtils.getPrinterFont(gc);
+				final FontData[] defaultFontData = defaultFont.getFontData();
 
 				final String fontName = defaultFontData[0].getName();
 				final int fontPoints = defaultFontData[0].getHeight();
+				final int fontStyle = defaultFontData[0].getStyle();
 
-				final FontData fontData = new FontData(fontName, fontPoints, SWT.NORMAL);
+				final FontData fontData = new FontData(fontName, fontPoints, fontStyle);
 				defaultFont = new Font(printer, fontData);
 
 				// Determine tab width--use three spaces for tabs.

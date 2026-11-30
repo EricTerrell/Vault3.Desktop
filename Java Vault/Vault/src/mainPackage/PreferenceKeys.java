@@ -39,6 +39,7 @@ public class PreferenceKeys {
 	public static final String SaveOldFileWithBakType             = "SaveOldFileWithBakType";
 	public static final String UseDarkModeIcons 				  = "UseDarkModeIcons";
 	public static final String DefaultTextFont                    = "DefaultTextFont";
+	public static final String PrinterFont                        = "PrinterFont";
 	public static final String DefaultTextFontForegroundRed       = "DefaultTextFontForegroundRed";
 	public static final String DefaultTextFontForegroundGreen     = "DefaultTextFontForegroundGreen";
 	public static final String DefaultTextFontForegroundBlue      = "DefaultTextFontForegroundBlue";

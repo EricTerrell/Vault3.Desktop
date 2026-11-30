@@ -71,7 +71,7 @@ public class SettingsDialog extends VaultDialog {
 	
 	private Color nonErrorBackground, errorBackground;
 	
-	private String previousSubstitutePhotoFolder = null, defaultTextFontString, outlineFontString;
+	private String previousSubstitutePhotoFolder = null, defaultTextFontString, printerFontString, outlineFontString;
 
 	private RGB defaultTextForegroundColor, defaultTextBackgroundColor, outlineForegroundColor, outlineBackgroundColor;
 	
@@ -168,6 +168,8 @@ public class SettingsDialog extends VaultDialog {
 			preferenceStore.setValue(PreferenceKeys.OutlineFontBackgroundGreen, outlineBackgroundColor.green);
 			preferenceStore.setValue(PreferenceKeys.OutlineFontBackgroundBlue, outlineBackgroundColor.blue);
 		}
+
+		preferenceStore.setValue(PreferenceKeys.PrinterFont, printerFontString);
 
 		Globals.getVaultTextViewer().refresh();
 		
@@ -565,6 +567,30 @@ public class SettingsDialog extends VaultDialog {
 
 					defaultTextForegroundColor = fontAndColorsDialog.getForegroundColor().getRGB();
 					defaultTextBackgroundColor = fontAndColorsDialog.getBackgroundColor().getRGB();
+				}
+			}
+
+			@Override
+			public void widgetDefaultSelected(SelectionEvent selectionEvent) {}
+		});
+
+		// Spacer.
+		new Label(fontsAndColorsComposite, SWT.NONE).setText(StringLiterals.EmptyString);
+
+		final Button printerFontButton = new Button(fontsAndColorsComposite, SWT.NONE);
+		printerFontButton.setText("Printer &Font...");
+
+		printerFontButton.addSelectionListener(new SelectionListener() {
+			@Override
+			public void widgetSelected(SelectionEvent selectionEvent) {
+				final FontAndColorsDialog fontAndColorsDialog = new FontAndColorsDialog(
+						getShell(),
+						"Printer",
+						Globals.getPreferenceStore().getString(PreferenceKeys.PrinterFont)
+						);
+
+				if (fontAndColorsDialog.open() == IDialogConstants.OK_ID) {
+					printerFontString = fontAndColorsDialog.getFontString();
 				}
 			}
 

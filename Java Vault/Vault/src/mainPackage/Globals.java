@@ -29,10 +29,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.eclipse.jface.preference.PreferenceStore;
 import org.eclipse.jface.resource.ImageRegistry;
 import org.eclipse.swt.SWT;
-import org.eclipse.swt.graphics.Color;
-import org.eclipse.swt.graphics.Cursor;
-import org.eclipse.swt.graphics.Image;
-import org.eclipse.swt.graphics.RGB;
+import org.eclipse.swt.graphics.*;
 import org.eclipse.swt.widgets.Display;
 
 import commonCode.IPlatform.PlatformEnum;
@@ -312,6 +309,17 @@ public class Globals {
 		preferenceStore.setDefault(PreferenceKeys.OutlineFontBackgroundRed, white.getRed());
 		preferenceStore.setDefault(PreferenceKeys.OutlineFontBackgroundGreen, white.getGreen());
 		preferenceStore.setDefault(PreferenceKeys.OutlineFontBackgroundBlue, white.getBlue());
+
+		String printerFont = preferenceStore.getDefaultString(PreferenceKeys.PrinterFont);
+
+		if (printerFont.isBlank()) {
+			final FontData[] fontData = Display.getDefault().getSystemFont().getFontData();
+
+			printerFont = FontUtils.fontListToString(fontData);
+			Globals.getPreferenceStore().setValue(PreferenceKeys.PrinterFont, printerFont);
+		}
+
+		preferenceStore.setDefault(PreferenceKeys.PrinterFont, printerFont);
 
 		preferenceStore.setDefault(PreferenceKeys.AlsoDeleteOutlineItem, true);
 

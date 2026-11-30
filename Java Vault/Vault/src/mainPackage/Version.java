@@ -149,9 +149,12 @@ import java.text.MessageFormat;
  * 									 Java4Shell doesn't affect ARM CPUs, updated those versions too.
  * 1.02				1.3				 Bug Fix: In previous versions, when Vault 3 documents were printed, on Linux, the
  *                                   font size could be very small.
+ * 1.03				1.3				 Users can now directly configure the printer font. In the previous version, the
+ * 									 Options / Settings / Fonts & Colors / Default Text Font and Colors font was used
+ * 									 for item text as well as printing.
  */
 public class Version {
-	private static final float versionNumber = 1.02f;
+	private static final float versionNumber = 1.03f;
 	private static final int copyrightYear = 2026;
 
 	public static float getVersionNumber() {

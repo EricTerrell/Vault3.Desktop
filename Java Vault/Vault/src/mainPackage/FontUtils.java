@@ -78,6 +78,12 @@ public class FontUtils {
 		return FontUtils.stringToFont(gc.getDevice(), defaultFontString);
 	}
 
+	public static Font getPrinterFont(GC gc) {
+		final String fontString = Globals.getPreferenceStore().getString(PreferenceKeys.PrinterFont);
+
+		return FontUtils.stringToFont(gc.getDevice(), fontString);
+	}
+
 	public static String stringToDescription(String fontString) {
 		String fontDescription = StringLiterals.EmptyString;
 		
