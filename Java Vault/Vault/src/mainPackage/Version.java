@@ -154,9 +154,12 @@ import java.text.MessageFormat;
  * 									 for item text as well as printing.
  * 1.04				1.3				 On-Line help works now on Linux, although one cannot click F1 when a given menu
  *                                   item is selected, and see the on-line help for that menu.
+ * 1.05				1.3				 Improved browsing of on-line help.
+ * 1.06				1.3				 Bug Fix: In versions 1.03-1.05, if the printer font was not specified, users could
+ * 									 not close the Options / Settings dialog.
  */
 public class Version {
-	private static final float versionNumber = 1.04f;
+	private static final float versionNumber = 1.06f;
 	private static final int copyrightYear = 2026;
 
 	public static float getVersionNumber() {

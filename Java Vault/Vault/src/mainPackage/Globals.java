@@ -139,6 +139,12 @@ public class Globals {
 
 	private static FindAndReplaceDialog findAndReplaceDialog;
 
+	private static BrowserDialog browserDialog;
+
+	public static BrowserDialog getBrowserDialog() { return browserDialog; }
+
+	public static void setBrowserDialog(BrowserDialog dialog) { browserDialog = dialog; }
+
 	public static FindAndReplaceDialog getFindAndReplaceDialog() {
 		return findAndReplaceDialog;
 	}

@@ -44,7 +44,11 @@ public class VaultDialog extends Dialog {
 	protected DialogSettings getDialogSettings() {
 		return dialogSettings;
 	}
-	
+
+	protected boolean allowOnLineHelp() {
+		return true;
+	}
+
 	protected String getSettingsFileName()
 	{
 		return String.format("%s.txt", getClass().getSimpleName());
@@ -211,10 +215,17 @@ public class VaultDialog extends Dialog {
 			}
 		};
 
-		newShell.getDisplay().addFilter(SWT.KeyDown, keyFilter);
+		if (allowOnLineHelp()) {
+			newShell.getDisplay().addFilter(SWT.KeyDown, keyFilter);
+		}
 
         // Crucial: Clean up the global filter when the dialog closes
-		newShell.addDisposeListener(e -> display.removeFilter(SWT.KeyDown, keyFilter));
+		newShell.addDisposeListener(e ->
+		{
+			if (allowOnLineHelp()) {
+				display.removeFilter(SWT.KeyDown, keyFilter);
+			}
+		});
 
 		final Listener helpFilter = event -> {
 			// Check if the event originated inside your dialog
@@ -222,10 +233,19 @@ public class VaultDialog extends Dialog {
 				HelpUtils.ProcessHelpRequest(getHelpPageName());
 			}
 		};
-		display.addFilter(SWT.Help, helpFilter);
+
+		if (allowOnLineHelp()) {
+			display.addFilter(SWT.Help, helpFilter);
+		}
 
 		// Remember to remove the filter when the dialog closes!
-		newShell.addDisposeListener(e -> display.removeFilter(SWT.Help, helpFilter));
+		newShell.addDisposeListener(e ->
+		{
+			if (allowOnLineHelp())
+			{
+				display.removeFilter(SWT.Help, helpFilter);
+			}
+		});
 	}
 
 	@Override

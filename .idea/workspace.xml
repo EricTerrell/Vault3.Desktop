@@ -14,9 +14,7 @@
     </loaded-modules>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e770f6e-4dc8-43d6-ab54-1a6fed98417c" name="Default" comment="Version 1.04&#10;&#9;&#9;&#9;&#9;&#10;On-Line help now works on Linux, but users cannot bring up a help topic for a given menu item by clicking F1 when that menu item is selected.">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-    </list>
+    <list default="true" id="2e770f6e-4dc8-43d6-ab54-1a6fed98417c" name="Default" comment="Version 1.05&#10;&#9;&#9;&#9;&#9;&#10;Improved on-line help browsing." />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -190,7 +188,7 @@
     "JUnit.test.java in vault3.executor": "Run",
     "JUnit.tests in CommonCode.executor": "Debug",
     "JUnit.tests in Vault.executor": "Debug",
-    "Maven.Vault 3 - Maven.executor": "Run",
+    "Maven.Vault 3 - Maven.executor": "Debug",
     "Maven.vault3 [clean].executor": "Run",
     "Maven.vault3 [compile].executor": "Run",
     "Maven.vault3 [install].executor": "Run",
@@ -293,7 +291,7 @@
       <recent name="jUnitTests" />
     </key>
   </component>
-  <component name="RunManager" selected="Shell Script.build_everything.sh">
+  <component name="RunManager" selected="Maven.Vault 3 - Maven">
     <configuration default="true" type="AndroidRunConfigurationType" factoryName="Android App">
       <option name="DEPLOY" value="true" />
       <option name="DEPLOY_APK_FROM_BUNDLE" value="false" />
@@ -428,7 +426,7 @@
                 <option value="compile" />
                 <option value="exec:java" />
                 <option value="-Dexec.mainClass=mainPackage.MainApplicationWindow" />
-                <option value="-DConfigPath=/tmp" />
+                <option value="-DConfigPath=/tmp/vault3" />
               </list>
             </option>
             <option name="multimoduleDir" />
@@ -957,9 +955,6 @@
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
     <option name="CHECK_NEW_TODO" value="false" />
-    <MESSAGE value="Version 0.94&#10;&#10;Added Windows ARM version." />
-    <MESSAGE value="Version 0.95&#10;&#10;Added Windows ARM version.&#10;&#10;Bug Fix: In version 0.94, photo would not change after first photo was rendered." />
-    <MESSAGE value="Version 0.95&#10;&#10;Updated links in about dialog." />
     <MESSAGE value="Version 0.96&#10;&#10;Finally, finally save and restore dialog box locations correctly and reliably?" />
     <MESSAGE value="Version 0.97&#10;&#10;ColorRegistry removed - Color objects don't need to be disposed anymore&#10;Code inspection updates" />
     <MESSAGE value="Version 0.98&#10;&#10;User can now specify background of the outline on Linux systems. The Settings dialog / Fonts &amp; Colors tab now allows the user to configure both the outline and the text windows." />
@@ -982,7 +977,10 @@
     <MESSAGE value="Version 1.01&#10;&#10;Updates to avoid Java4Shell." />
     <MESSAGE value="Version 1.03&#10;&#9;&#9;&#9;&#9;&#10;Users can now directly configure the printer font. In the previous version, the Options / Settings / Fonts &amp; Colors / Default Text Font and Colors font was used for item text as well as printing." />
     <MESSAGE value="Version 1.04&#10;&#9;&#9;&#9;&#9;&#10;On-Line help now works on Linux, but users cannot bring up a help topic for a given menu item by clicking F1 when that menu item is selected." />
-    <option name="LAST_COMMIT_MESSAGE" value="Version 1.04&#10;&#9;&#9;&#9;&#9;&#10;On-Line help now works on Linux, but users cannot bring up a help topic for a given menu item by clicking F1 when that menu item is selected." />
+    <MESSAGE value="Version 1.04&#10;&#9;&#9;&#9;&#9;&#10;Bug Fix: Previously, if you select Help / On-Line Help and left the help window up, and launched a dialog box and pressed F1, help window could not be closed or scrolled." />
+    <MESSAGE value="Version 1.04&#10;&#9;&#9;&#9;&#9;&#10;Improved on-line help browsing." />
+    <MESSAGE value="Version 1.05&#10;&#9;&#9;&#9;&#9;&#10;Improved on-line help browsing." />
+    <option name="LAST_COMMIT_MESSAGE" value="Version 1.05&#10;&#9;&#9;&#9;&#9;&#10;Improved on-line help browsing." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -1284,28 +1282,13 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/Java Vault/Vault/src/mainPackage/VaultDialog.java</url>
-          <line>220</line>
+          <line>231</line>
           <option name="timeStamp" value="478" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/Java Vault/Vault/src/mainPackage/MainApplicationWindow.java</url>
           <line>259</line>
           <option name="timeStamp" value="488" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/Java Vault/Vault/src/mainPackage/HelpUtils.java</url>
-          <line>95</line>
-          <option name="timeStamp" value="489" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/Java Vault/Vault/src/mainPackage/HelpUtils.java</url>
-          <line>107</line>
-          <option name="timeStamp" value="490" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/Java Vault/Vault/src/mainPackage/HelpUtils.java</url>
-          <line>99</line>
-          <option name="timeStamp" value="492" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
@@ -1322,6 +1305,8 @@
       </configuration>
       <configuration name="MavenRunConfiguration">
         <watch expression="dialogSettings.getSections()" language="JAVA" />
+        <watch expression="this" language="JAVA" />
+        <watch expression="browser.isDisposed()" language="JAVA" />
         <watch expression="url" language="JAVA" />
         <watch expression="Display.getDefault().getSystemFont().getFontData()" language="JAVA" />
         <watch expression="Display.getCurrent()" language="JAVA" />

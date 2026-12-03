@@ -1,0 +1,36 @@
+/*
+  Vault 3
+  (C) Copyright 2026, Eric Bergman-Terrell
+
+  This file is part of Vault 3.
+
+  Vault 3 is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+
+  Vault 3 is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with Vault 3.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package mainPackage;
+
+import org.eclipse.swt.widgets.Shell;
+
+public class BrowserWindow {
+    public static void Browse(String url, Shell parentShell) {
+        if (Globals.getBrowserDialog() != null && !Globals.getBrowserDialog().getShell().isDisposed()) {
+            Globals.getBrowserDialog().close();
+        }
+
+        var browserDialog = new BrowserDialog(parentShell, url);
+        Globals.setBrowserDialog(browserDialog);
+
+        browserDialog.open();
+    }
+}

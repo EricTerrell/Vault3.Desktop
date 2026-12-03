@@ -18,9 +18,6 @@
   along with Vault 3.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-/**
- * 
- */
 package mainPackage;
 
 import java.io.File;
@@ -29,21 +26,11 @@ import java.text.MessageFormat;
 import org.eclipse.jface.action.Action;
 import org.eclipse.jface.action.ActionContributionItem;
 import org.eclipse.jface.action.IAction;
-import org.eclipse.swt.SWT;
-import org.eclipse.swt.browser.Browser;
 import org.eclipse.swt.events.HelpEvent;
-import org.eclipse.swt.layout.FillLayout;
-import org.eclipse.swt.widgets.Display;
 import org.eclipse.swt.widgets.MenuItem;
 import org.eclipse.swt.widgets.Shell;
 
-/**
- * @author Eric Bergman-Terrell
- *
- */
 public class HelpUtils {
-	private static Browser browser;
-
 	private static String getHomePageURL() {
 		final String homePageFilePath = MessageFormat.format("{0}{1}Help{1}Help.html", FileUtils.getRootPath(), PortabilityUtils.getFileSeparator());
 
@@ -56,48 +43,12 @@ public class HelpUtils {
 		return new File(topicFilePath).toURI().toString();
 	}
 
-	private static void BrowseHelpPage(String url, Shell parentShell) {
-		if (browser != null) {
-			browser.setUrl(url);
-		} else {
-			final Display display = Display.getCurrent();
-
-			// If this method is called from a dialog box, we want that dialog box to be the parent of the
-			// browser window. Otherwise the browser window cannot be closed.
-			final Shell shell = parentShell != null ? new Shell(parentShell, SWT.SHELL_TRIM) : new Shell(display, SWT.SHELL_TRIM);
-
-			shell.setLayout(new FillLayout());
-			shell.setText(String.format("%s On-Line Help", StringLiterals.ProgramName));
-
-			if (browser == null) {
-				// Use SWT.EDGE on Windows for modern Chromium rendering, or SWT.NONE for default
-				browser = new Browser(shell, SWT.NONE);
-			}
-
-			browser.setUrl(url);
-
-			shell.open();
-
-			while (!shell.isDisposed()) {
-				if (!display.readAndDispatch()) {
-					display.sleep();
-				}
-			}
-
-			browser = null;
-		}
-	}
-
 	private static void BrowseHelpPage(String url) {
-		BrowseHelpPage(url, null);
+		BrowserWindow.Browse(url, null);
 	}
 
 	public static void ProcessHelpRequest(Shell parentShell) {
-		BrowseHelpPage(getHomePageURL(), parentShell);
-	}
-
-	public static void ProcessHelpRequest() {
-		BrowseHelpPage(getHomePageURL(), null);
+		BrowserWindow.Browse(getHomePageURL(), parentShell);
 	}
 
 	public static void ProcessHelpRequest(String helpTopicId) {
@@ -105,7 +56,7 @@ public class HelpUtils {
 	}
 
 	public static void ProcessHelpRequest(Shell shell, String helpTopicId) {
-		BrowseHelpPage(getTopicURL(helpTopicId), shell);
+		BrowserWindow.Browse(getTopicURL(helpTopicId), shell);
 	}
 
 	private static void ProcessHelpRequest(IAction iAction) {

@@ -908,6 +908,14 @@ public class SettingsDialog extends VaultDialog {
 			);
 		}
 
+		printerFontString = preferenceStore.getString(PreferenceKeys.PrinterFont);
+
+		if (printerFontString.isBlank()) {
+			printerFontString = FontUtils.fontListToString(
+					Globals.getVaultTreeViewer().getTree().getFont().getFontData()
+			);
+		}
+
 		previousSubstitutePhotoFolder = preferenceStore.getString(PreferenceKeys.SubstitutePhotoFolder);
 	}
 
