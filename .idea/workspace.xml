@@ -14,7 +14,9 @@
     </loaded-modules>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e770f6e-4dc8-43d6-ab54-1a6fed98417c" name="Default" comment="Version 1.05&#10;&#9;&#9;&#9;&#9;&#10;Improved on-line help browsing." />
+    <list default="true" id="2e770f6e-4dc8-43d6-ab54-1a6fed98417c" name="Default" comment="Version 1.06&#10;&#9;&#9;&#9;&#9;&#10;Fixed issue with VaultDialog objects having empty location files.&#10;Fixed issue with nunfunctional links in on-line help content.">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -188,7 +190,7 @@
     "JUnit.test.java in vault3.executor": "Run",
     "JUnit.tests in CommonCode.executor": "Debug",
     "JUnit.tests in Vault.executor": "Debug",
-    "Maven.Vault 3 - Maven.executor": "Debug",
+    "Maven.Vault 3 - Maven.executor": "Run",
     "Maven.vault3 [clean].executor": "Run",
     "Maven.vault3 [compile].executor": "Run",
     "Maven.vault3 [install].executor": "Run",
@@ -257,7 +259,7 @@
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "ignore.virus.scanning.warn.message": "true",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/home/eric/Documents/software development/Vault3.Desktop",
+    "last_opened_file_path": "/home/eric/Documents/software development/Vault3.Desktop/Java Vault/Vault/Help",
     "node.js.detected.package.jshint": "true",
     "node.js.selected.package.jshint": "",
     "nodejs_package_manager_path": "npm",
@@ -270,11 +272,11 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/Java Vault/Vault/Help" />
       <recent name="$PROJECT_DIR$/Java Vault/Vault/deploy/linux" />
       <recent name="$PROJECT_DIR$/Java Vault/Vault/deploy/linux/ant_build_scripts" />
       <recent name="C:\Users\erict\Documents\software development\Vault3.Desktop\Java Vault\Vault\src\mainPackage\resources\dark_mode" />
       <recent name="C:\Users\erict\Documents\software development\Vault3.Desktop\Java Vault\Vault\ant build scripts" />
-      <recent name="C:\Users\erict\Documents\software development\Vault3.Desktop\Java Vault\Vault\Help" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/Java Vault/Vault/deploy/windows" />
@@ -291,7 +293,7 @@
       <recent name="jUnitTests" />
     </key>
   </component>
-  <component name="RunManager" selected="Maven.Vault 3 - Maven">
+  <component name="RunManager" selected="Shell Script.build_everything.sh">
     <configuration default="true" type="AndroidRunConfigurationType" factoryName="Android App">
       <option name="DEPLOY" value="true" />
       <option name="DEPLOY_APK_FROM_BUNDLE" value="false" />
@@ -955,7 +957,6 @@
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
     <option name="CHECK_NEW_TODO" value="false" />
-    <MESSAGE value="Version 0.96&#10;&#10;Finally, finally save and restore dialog box locations correctly and reliably?" />
     <MESSAGE value="Version 0.97&#10;&#10;ColorRegistry removed - Color objects don't need to be disposed anymore&#10;Code inspection updates" />
     <MESSAGE value="Version 0.98&#10;&#10;User can now specify background of the outline on Linux systems. The Settings dialog / Fonts &amp; Colors tab now allows the user to configure both the outline and the text windows." />
     <MESSAGE value="Version 0.98&#10;&#10;Users can now specify the background color of the outline on Linux systems. The Options / Settings dialog's Fonts &amp; Colors tab now allows the user to configure both the outline and the text windows.&#10;&#10;Selecting Edit / Set Font, or right-clicking the text pane and selecting Set Font, now allows the user to specify the text foreground color on Linux systems." />
@@ -980,7 +981,8 @@
     <MESSAGE value="Version 1.04&#10;&#9;&#9;&#9;&#9;&#10;Bug Fix: Previously, if you select Help / On-Line Help and left the help window up, and launched a dialog box and pressed F1, help window could not be closed or scrolled." />
     <MESSAGE value="Version 1.04&#10;&#9;&#9;&#9;&#9;&#10;Improved on-line help browsing." />
     <MESSAGE value="Version 1.05&#10;&#9;&#9;&#9;&#9;&#10;Improved on-line help browsing." />
-    <option name="LAST_COMMIT_MESSAGE" value="Version 1.05&#10;&#9;&#9;&#9;&#9;&#10;Improved on-line help browsing." />
+    <MESSAGE value="Version 1.06&#10;&#9;&#9;&#9;&#9;&#10;Fixed issue with VaultDialog objects having empty location files.&#10;Fixed issue with nunfunctional links in on-line help content." />
+    <option name="LAST_COMMIT_MESSAGE" value="Version 1.06&#10;&#9;&#9;&#9;&#9;&#10;Fixed issue with VaultDialog objects having empty location files.&#10;Fixed issue with nunfunctional links in on-line help content." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -1290,6 +1292,11 @@
           <line>259</line>
           <option name="timeStamp" value="488" />
         </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/Java Vault/Vault/src/mainPackage/BrowserDialog.java</url>
+          <line>145</line>
+          <option name="timeStamp" value="489" />
+        </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
     <watches-manager>
@@ -1305,6 +1312,7 @@
       </configuration>
       <configuration name="MavenRunConfiguration">
         <watch expression="dialogSettings.getSections()" language="JAVA" />
+        <watch expression="dialog" language="JAVA" />
         <watch expression="this" language="JAVA" />
         <watch expression="browser.isDisposed()" language="JAVA" />
         <watch expression="url" language="JAVA" />

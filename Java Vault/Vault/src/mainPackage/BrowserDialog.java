@@ -22,14 +22,14 @@ package mainPackage;
 
 import org.eclipse.jface.dialogs.IDialogConstants;
 import org.eclipse.swt.SWT;
-import org.eclipse.swt.browser.Browser;
-import org.eclipse.swt.browser.TitleListener;
+import org.eclipse.swt.browser.*;
 import org.eclipse.swt.events.SelectionEvent;
 import org.eclipse.swt.events.SelectionListener;
 import org.eclipse.swt.graphics.Font;
 import org.eclipse.swt.graphics.FontData;
 import org.eclipse.swt.layout.GridData;
 import org.eclipse.swt.layout.GridLayout;
+import org.eclipse.swt.program.Program;
 import org.eclipse.swt.widgets.*;
 import org.eclipse.swt.widgets.Button;
 import org.eclipse.swt.widgets.Composite;
@@ -40,6 +40,8 @@ public class BrowserDialog extends VaultDialog {
 	private Browser browser;
 
 	private TitleListener titleListener;
+
+	private LocationListener locationListener;
 
 	@Override
 	protected boolean isResizable() {
@@ -121,7 +123,25 @@ public class BrowserDialog extends VaultDialog {
 
 		titleListener = event -> getShell().setText(event.title);
 
+		locationListener = new LocationListener() {
+			@Override
+			public void changing(LocationEvent event) {
+				if (event.location.startsWith("https://") || event.location.startsWith("mailto:")) {
+					Program.launch(event.location);
+
+					// Don't want to display a blank page in the original browser window.
+					event.doit = false;
+				}
+			}
+
+			@Override
+			public void changed(LocationEvent event) {
+			}
+		};
+
 		browser.addTitleListener(titleListener);
+		browser.addLocationListener(locationListener);
+
 		browser.setUrl(url);
 
 		backButton.addSelectionListener(new SelectionListener() {
@@ -191,6 +211,7 @@ public class BrowserDialog extends VaultDialog {
 	@Override
 	public boolean close() {
 		browser.removeTitleListener(titleListener);
+		browser.removeLocationListener(locationListener);
 
 		Globals.setBrowserDialog(null);
 

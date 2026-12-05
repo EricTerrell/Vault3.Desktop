@@ -185,7 +185,7 @@ public class VaultDialog extends Dialog {
 
             Globals.getLogger().info(String.format("VaultDialog.open: set initialLocation to %s", initialLocation));
             Globals.getLogger().info(String.format("VaultDialog.open: set initialSize to %s", initialSize));
-		} catch (IOException e) {
+		} catch (Throwable e) {
             Globals.getLogger().info(String.format("VaultDialog.open: error saving settings to \"%s\": %s",
                     settingsFilePath, e.getMessage()));
 		}
